@@ -1,0 +1,153 @@
+{
+  "version": 9,
+  "parts": [
+    {
+      "kind": "planet",
+      "x": 55,
+      "y": 155,
+      "w": 450,
+      "h": 455,
+      "caption": "EARTH / WIRE FRAME",
+      "font": "matrix",
+      "graphicId": null,
+      "fontId": null,
+      "symbol": "beacon",
+      "rotate": false,
+      "model": null,
+      "graphicMotion": {
+        "mode": "none",
+        "speed": 1
+      },
+      "instrument": null,
+      "system": {
+        "count": 7,
+        "seed": 761,
+        "speed": 0.6,
+        "names": true,
+        "stars": true
+      }
+    },
+    {
+      "kind": "kp",
+      "x": 530,
+      "y": 155,
+      "w": 610,
+      "h": 455,
+      "caption": "ESTIMATED KP",
+      "font": "matrix",
+      "graphicId": null,
+      "fontId": null,
+      "symbol": "beacon",
+      "rotate": false,
+      "model": null,
+      "graphicMotion": {
+        "mode": "none",
+        "speed": 1
+      },
+      "instrument": null,
+      "system": {
+        "count": 7,
+        "seed": 761,
+        "speed": 0.6,
+        "names": true,
+        "stars": true
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "GEOMAGNETIC MONITOR",
+      "parts": [
+        {
+          "kind": "planet",
+          "x": 55,
+          "y": 155,
+          "w": 450,
+          "h": 455,
+          "caption": "EARTH / WIRE FRAME",
+          "font": "matrix",
+          "graphicId": null,
+          "fontId": null,
+          "symbol": "beacon",
+          "rotate": false,
+          "model": null,
+          "graphicMotion": {
+            "mode": "none",
+            "speed": 1
+          },
+          "instrument": null,
+          "system": {
+            "count": 7,
+            "seed": 761,
+            "speed": 0.6,
+            "names": true,
+            "stars": true
+          }
+        },
+        {
+          "kind": "kp",
+          "x": 530,
+          "y": 155,
+          "w": 610,
+          "h": 455,
+          "caption": "ESTIMATED KP",
+          "font": "matrix",
+          "graphicId": null,
+          "fontId": null,
+          "symbol": "beacon",
+          "rotate": false,
+          "model": null,
+          "graphicMotion": {
+            "mode": "none",
+            "speed": 1
+          },
+          "instrument": null,
+          "system": {
+            "count": 7,
+            "seed": 761,
+            "speed": 0.6,
+            "names": true,
+            "stars": true
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "EARTH",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "EARTH / GEOMAGNETIC",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": false,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null
+}

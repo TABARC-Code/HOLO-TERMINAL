@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=HOLO Terminal kiosk
+Comment=Start an assigned HOLO display in the logged-in graphical session
+Exec=/usr/bin/python3 /home/display/holo-terminal/kiosk/kiosk_supervisor.py --monitor navigation --fallback /home/display/holo-terminal/kiosk/standby.html
+Terminal=false

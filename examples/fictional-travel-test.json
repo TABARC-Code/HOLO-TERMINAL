@@ -1,0 +1,140 @@
+{
+  "app": "holo-solarify-system",
+  "version": 3,
+  "name": "TEST SECTOR",
+  "link": "fixture-only",
+  "epochJd": 2451545,
+  "star": "Test star",
+  "ageGyr": 4.5,
+  "hz": {
+    "inner": 0.9,
+    "outer": 1.5,
+    "rough": false
+  },
+  "belts": [
+    {
+      "a": 2,
+      "halfWidth": 0.1
+    }
+  ],
+  "notes": [],
+  "bodies": [
+    {
+      "id": "sun",
+      "name": "TEST STAR",
+      "kind": "Star",
+      "star": true,
+      "el": null,
+      "radiusKm": 695700,
+      "moons": 0,
+      "stellar": {
+        "spectral": "G2V",
+        "temperatureK": 5772,
+        "luminositySun": 1,
+        "massSun": 1,
+        "lifetimeGyr": 10
+      }
+    },
+    {
+      "id": "b",
+      "name": "TEST WORLD",
+      "kind": "Planet",
+      "star": false,
+      "el": {
+        "a": [
+          1,
+          0
+        ],
+        "e": [
+          0,
+          0
+        ],
+        "I": [
+          0,
+          0
+        ],
+        "L": [
+          0,
+          36000
+        ],
+        "lp": [
+          0,
+          0
+        ],
+        "ln": [
+          0,
+          0
+        ]
+      },
+      "radiusKm": 6000,
+      "periodDays": 365.25,
+      "gravity": 0.9,
+      "surfaceK": 280,
+      "pressureAtm": 1,
+      "moons": 2,
+      "rings": false
+    },
+    {
+      "id": "c",
+      "name": "TEST MARS",
+      "kind": "Planet",
+      "star": false,
+      "el": {
+        "a": [
+          1.524,
+          0
+        ],
+        "e": [
+          0,
+          0
+        ],
+        "I": [
+          0,
+          0
+        ],
+        "L": [
+          0,
+          19140
+        ],
+        "lp": [
+          0,
+          0
+        ],
+        "ln": [
+          0,
+          0
+        ]
+      },
+      "radiusKm": 6000,
+      "periodDays": 365.25,
+      "gravity": 0.9,
+      "surfaceK": 280,
+      "pressureAtm": 1,
+      "moons": 0,
+      "rings": false
+    }
+  ],
+  "moonOrbits": [
+    {
+      "id": "bm1",
+      "parent": "b",
+      "name": "TEST MOON I",
+      "radiusKm": 500,
+      "aKm": 30000,
+      "periodDays": 10,
+      "incl": 0,
+      "phase0": 0
+    },
+    {
+      "id": "bm2",
+      "parent": "b",
+      "name": "TEST MOON II",
+      "radiusKm": 800,
+      "aKm": 90000,
+      "periodDays": 52,
+      "incl": 5,
+      "phase0": 1.3
+    }
+  ],
+  "maps": []
+}

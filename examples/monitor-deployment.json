@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "project": "mctl-fleet.json",
+  "epoch": "2026-12-16T12:00:00Z",
+  "monitors": [
+    {"id": "recon", "label": "Reconnaissance", "role": "compose:s1", "offset": 0, "live": true},
+    {"id": "engineering", "label": "Engineering", "role": "compose:s2", "offset": 0, "live": true},
+    {"id": "navigation", "label": "Navigation", "role": "reel", "offset": 20, "live": false}
+  ]
+}

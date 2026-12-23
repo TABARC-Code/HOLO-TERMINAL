@@ -1,0 +1,11 @@
+[Unit]
+Description=HOLO Terminal controller loopback tunnel
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ssh -NT -o BatchMode=yes -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ForwardAgent=no -o ForwardX11=no -L 127.0.0.1:8765:127.0.0.1:8765 displayuser@controller
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

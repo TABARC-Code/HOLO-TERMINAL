@@ -1,0 +1,257 @@
+{
+  "version": 25,
+  "parts": [
+    {
+      "kind": "engineering",
+      "x": 45,
+      "y": 160,
+      "w": 535,
+      "h": 475,
+      "caption": "",
+      "font": "mono",
+      "engineering": {
+        "view": "overview",
+        "scenario": "nominal",
+        "seed": 761,
+        "throttle": 75
+      }
+    },
+    {
+      "kind": "engineering",
+      "x": 605,
+      "y": 160,
+      "w": 535,
+      "h": 475,
+      "caption": "",
+      "font": "mono",
+      "engineering": {
+        "view": "power",
+        "scenario": "nominal",
+        "seed": 761,
+        "throttle": 75
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "SYSTEM STATUS",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "overview",
+            "scenario": "nominal",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "power",
+            "scenario": "nominal",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "THERMAL / COOLING FAULT",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "thermal",
+            "scenario": "cooling",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "overview",
+            "scenario": "cooling",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "BUS OVERLOAD",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "power",
+            "scenario": "overload",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "propulsion",
+            "scenario": "overload",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "PROPULSION FAULT",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "propulsion",
+            "scenario": "drive",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "thermal",
+            "scenario": "drive",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 15
+    },
+    {
+      "mode": "compose:s2",
+      "seconds": 15
+    },
+    {
+      "mode": "compose:s3",
+      "seconds": 15
+    },
+    {
+      "mode": "compose:s4",
+      "seconds": 15
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "ENGINEERING DECK 0761",
+  "font": "mono",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": true,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "mctlData": {},
+  "kpData": null,
+  "eventRule": {
+    "kind": "",
+    "vehicle": "",
+    "duration": 5,
+    "message": ""
+  }
+}

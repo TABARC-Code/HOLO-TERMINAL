@@ -1,0 +1,147 @@
+{
+  "version": 12,
+  "parts": [
+    {
+      "kind": "mctl",
+      "x": 55,
+      "y": 155,
+      "w": 660,
+      "h": 475,
+      "caption": "EARTH-ORBIT CONTACT",
+      "font": "mono",
+      "mctl": {
+        "mode": "contacts",
+        "target": "iss",
+        "source": "",
+        "alias": "TRANSPORT 01"
+      }
+    },
+    {
+      "kind": "mctl",
+      "x": 735,
+      "y": 155,
+      "w": 410,
+      "h": 475,
+      "caption": "RECORDED EVENT LOG",
+      "font": "mono",
+      "mctl": {
+        "mode": "events",
+        "target": "",
+        "source": "",
+        "alias": ""
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "PLANETARY CONTACTS",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 155,
+          "w": 660,
+          "h": 475,
+          "caption": "EARTH-ORBIT CONTACT",
+          "font": "mono",
+          "mctl": {
+            "mode": "contacts",
+            "target": "iss",
+            "source": "",
+            "alias": "TRANSPORT 01"
+          }
+        },
+        {
+          "kind": "mctl",
+          "x": 735,
+          "y": 155,
+          "w": 410,
+          "h": 475,
+          "caption": "RECORDED EVENT LOG",
+          "font": "mono",
+          "mctl": {
+            "mode": "events",
+            "target": "",
+            "source": "",
+            "alias": ""
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    },
+    {
+      "id": "s2",
+      "name": "SUBPOINT TRACK",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 155,
+          "w": 660,
+          "h": 475,
+          "caption": "APPROXIMATE GROUND TRACK",
+          "font": "mono",
+          "mctl": {
+            "mode": "ground",
+            "target": "iss",
+            "source": "",
+            "alias": "TRANSPORT 01"
+          }
+        }
+      ],
+      "style": {
+        "theme": "amber",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    },
+    {
+      "mode": "compose:s2",
+      "seconds": 20
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "ORBITAL CONTROL",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": false,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null,
+  "mctlData": {},
+  "eventRule": {
+    "kind": "",
+    "vehicle": "iss",
+    "duration": 5
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "app": "holo-solarify-system",
+  "version": 1,
+  "name": "TEST SECTOR",
+  "link": "fixture-only",
+  "epochJd": 2451545,
+  "star": "Test star",
+  "ageGyr": 4.5,
+  "hz": {
+    "inner": 0.9,
+    "outer": 1.5,
+    "rough": false
+  },
+  "belts": [
+    {
+      "a": 2,
+      "halfWidth": 0.1
+    }
+  ],
+  "notes": [],
+  "bodies": [
+    {
+      "id": "sun",
+      "name": "TEST STAR",
+      "kind": "Star",
+      "star": true,
+      "el": null,
+      "radiusKm": 695700,
+      "moons": 0
+    },
+    {
+      "id": "b",
+      "name": "TEST WORLD",
+      "kind": "Planet",
+      "star": false,
+      "el": {
+        "a": [
+          1,
+          0
+        ],
+        "e": [
+          0,
+          0
+        ],
+        "I": [
+          0,
+          0
+        ],
+        "L": [
+          0,
+          36000
+        ],
+        "lp": [
+          0,
+          0
+        ],
+        "ln": [
+          0,
+          0
+        ]
+      },
+      "radiusKm": 6000,
+      "periodDays": 365.25,
+      "gravity": 0.9,
+      "surfaceK": 280,
+      "pressureAtm": 1,
+      "moons": 1,
+      "rings": false
+    }
+  ]
+}

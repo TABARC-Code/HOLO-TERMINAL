@@ -1,0 +1,114 @@
+{
+  "version": 14,
+  "parts": [
+    {
+      "kind": "mctl",
+      "x": 55,
+      "y": 150,
+      "w": 1090,
+      "h": 490,
+      "caption": "RECORDED DEEP SPACE CONTACTS",
+      "font": "mono",
+      "mctl": {
+        "mode": "deep",
+        "target": "voyager-1",
+        "source": "",
+        "alias": "PROBE 01",
+        "roster": [
+          {
+            "id": "voyager-1",
+            "alias": "PROBE 01"
+          },
+          {
+            "id": "voyager-2",
+            "alias": "PROBE 02"
+          },
+          {
+            "id": "new-horizons",
+            "alias": "SURVEY 03"
+          }
+        ]
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "DEEP SPACE / GCRF",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 150,
+          "w": 1090,
+          "h": 490,
+          "caption": "RECORDED DEEP SPACE CONTACTS",
+          "font": "mono",
+          "mctl": {
+            "mode": "deep",
+            "target": "voyager-1",
+            "source": "",
+            "alias": "PROBE 01",
+            "roster": [
+              {
+                "id": "voyager-1",
+                "alias": "PROBE 01"
+              },
+              {
+                "id": "voyager-2",
+                "alias": "PROBE 02"
+              },
+              {
+                "id": "new-horizons",
+                "alias": "SURVEY 03"
+              }
+            ]
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "EARTH-RELATIVE / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "DEEP SPACE RECON",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": false,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null,
+  "mctlData": {},
+  "eventRule": {
+    "kind": "",
+    "vehicle": "",
+    "duration": 5,
+    "message": ""
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "version": 15,
+  "parts": [
+    {
+      "kind": "solar",
+      "x": 55,
+      "y": 150,
+      "w": 1090,
+      "h": 490,
+      "caption": "PLANETARY NAVIGATION / MCTL OPTIONAL",
+      "font": "mono",
+      "solar": {
+        "epoch": "now",
+        "date": "2026-01-01",
+        "scale": "compressed",
+        "probes": true
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "SOLAR NAVIGATION",
+      "parts": [
+        {
+          "kind": "solar",
+          "x": 55,
+          "y": 150,
+          "w": 1090,
+          "h": 490,
+          "caption": "PLANETARY NAVIGATION / MCTL OPTIONAL",
+          "font": "mono",
+          "solar": {
+            "epoch": "now",
+            "date": "2026-01-01",
+            "scale": "compressed",
+            "probes": true
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "REAL SYSTEM / APPROX",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      }
+    },
+    {
+      "id": "s2",
+      "name": "FICTIONAL SECTOR",
+      "parts": [
+        {
+          "kind": "system",
+          "x": 55,
+          "y": 150,
+          "w": 1090,
+          "h": 490,
+          "caption": "FICTIONAL SECTOR / SCHEMATIC ORBITS",
+          "font": "mono",
+          "system": {
+            "count": 6,
+            "seed": 761,
+            "speed": 1,
+            "names": true,
+            "stars": true
+          }
+        }
+      ],
+      "style": {
+        "theme": "amber",
+        "designation": "SECTOR 0761 / FICTION",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    },
+    {
+      "mode": "compose:s2",
+      "seconds": 20
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "DEEP SPACE RECON",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": true,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null,
+  "mctlData": {},
+  "eventRule": {
+    "kind": "",
+    "vehicle": "",
+    "duration": 5,
+    "message": ""
+  }
+}

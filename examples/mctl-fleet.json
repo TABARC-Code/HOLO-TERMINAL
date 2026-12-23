@@ -1,0 +1,160 @@
+{
+  "version": 13,
+  "parts": [
+    {
+      "kind": "mctl",
+      "x": 55,
+      "y": 120,
+      "w": 1090,
+      "h": 560,
+      "caption": "MULTI-CONTACT EARTH DATA",
+      "font": "mono",
+      "mctl": {
+        "mode": "contacts",
+        "target": "iss",
+        "source": "",
+        "alias": "TRANSPORT 01",
+        "roster": [
+          {
+            "id": "iss",
+            "alias": "TRANSPORT 01"
+          },
+          {
+            "id": "hubble",
+            "alias": "SURVEY 02"
+          },
+          {
+            "id": "tiangong",
+            "alias": "STATION 03"
+          }
+        ]
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "PLANETARY CONTACTS",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 120,
+          "w": 1090,
+          "h": 560,
+          "caption": "MULTI-CONTACT EARTH DATA",
+          "font": "mono",
+          "mctl": {
+            "mode": "contacts",
+            "target": "iss",
+            "source": "",
+            "alias": "TRANSPORT 01",
+            "roster": [
+              {
+                "id": "iss",
+                "alias": "TRANSPORT 01"
+              },
+              {
+                "id": "hubble",
+                "alias": "SURVEY 02"
+              },
+              {
+                "id": "tiangong",
+                "alias": "STATION 03"
+              }
+            ]
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    },
+    {
+      "id": "s2",
+      "name": "SUBPOINT TRACK",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 120,
+          "w": 1090,
+          "h": 560,
+          "caption": "MULTI-CONTACT EARTH DATA",
+          "font": "mono",
+          "mctl": {
+            "mode": "ground",
+            "target": "iss",
+            "source": "",
+            "alias": "TRANSPORT 01",
+            "roster": [
+              {
+                "id": "iss",
+                "alias": "TRANSPORT 01"
+              },
+              {
+                "id": "hubble",
+                "alias": "SURVEY 02"
+              },
+              {
+                "id": "tiangong",
+                "alias": "STATION 03"
+              }
+            ]
+          }
+        }
+      ],
+      "style": {
+        "theme": "amber",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    },
+    {
+      "mode": "compose:s2",
+      "seconds": 20
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "FLEET OBSERVATION",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": false,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null,
+  "mctlData": {},
+  "eventRule": {
+    "kind": "EclipseEntry",
+    "vehicle": "iss",
+    "duration": 5,
+    "message": "CONTACT ILLUMINATION LOST"
+  }
+}

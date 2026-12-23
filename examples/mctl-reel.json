@@ -1,0 +1,142 @@
+{
+  "version": 10,
+  "parts": [
+    {
+      "kind": "mctl",
+      "x": 55,
+      "y": 155,
+      "w": 660,
+      "h": 475,
+      "caption": "RECORDED INERTIAL TRACK",
+      "font": "mono",
+      "mctl": {
+        "mode": "state",
+        "target": "iss",
+        "source": "",
+        "alias": "TRANSPORT 01"
+      }
+    },
+    {
+      "kind": "mctl",
+      "x": 735,
+      "y": 155,
+      "w": 410,
+      "h": 475,
+      "caption": "RECORDED EVENT LOG",
+      "font": "mono",
+      "mctl": {
+        "mode": "events",
+        "target": "",
+        "source": "",
+        "alias": ""
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "ORBITAL RECONNAISSANCE",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 155,
+          "w": 660,
+          "h": 475,
+          "caption": "RECORDED INERTIAL TRACK",
+          "font": "mono",
+          "mctl": {
+            "mode": "state",
+            "target": "iss",
+            "source": "",
+            "alias": "TRANSPORT 01"
+          }
+        },
+        {
+          "kind": "mctl",
+          "x": 735,
+          "y": 155,
+          "w": 410,
+          "h": 475,
+          "caption": "RECORDED EVENT LOG",
+          "font": "mono",
+          "mctl": {
+            "mode": "events",
+            "target": "",
+            "source": "",
+            "alias": ""
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    },
+    {
+      "id": "s2",
+      "name": "STATION ENGINEERING",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 155,
+          "w": 1090,
+          "h": 475,
+          "caption": "SELECT A TELEMETRY ITEM ID",
+          "font": "mono",
+          "mctl": {
+            "mode": "telemetry",
+            "target": "",
+            "source": "",
+            "alias": ""
+          }
+        }
+      ],
+      "style": {
+        "theme": "amber",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    },
+    {
+      "mode": "compose:s2",
+      "seconds": 20
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "ORBITAL CONTROL",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": false,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null,
+  "mctlData": {}
+}

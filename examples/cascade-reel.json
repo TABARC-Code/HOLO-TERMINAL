@@ -1,0 +1,351 @@
+{
+  "version": 26,
+  "parts": [
+    {
+      "kind": "engineering",
+      "x": 45,
+      "y": 160,
+      "w": 535,
+      "h": 475,
+      "caption": "",
+      "font": "mono",
+      "engineering": {
+        "view": "overview",
+        "scenario": "cascade",
+        "seed": 761,
+        "throttle": 75
+      }
+    },
+    {
+      "kind": "engineering",
+      "x": 605,
+      "y": 160,
+      "w": 535,
+      "h": 475,
+      "caption": "",
+      "font": "mono",
+      "engineering": {
+        "view": "incident",
+        "scenario": "cascade",
+        "seed": 761,
+        "throttle": 75
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "NORMAL WATCH",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "overview",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "incident",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "HULL IMPACT",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "structure",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "environment",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "COOLANT LOSS",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "thermal",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "structure",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "BUS BROWNOUT",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "power",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "propulsion",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "name": "HABITAT DEGRADED",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "life",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "environment",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "name": "ISOLATION AND RECOVERY",
+      "style": {
+        "theme": "",
+        "designation": "",
+        "font": "mono",
+        "mapMode": "none",
+        "mapId": null
+      },
+      "parts": [
+        {
+          "kind": "engineering",
+          "x": 45,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "incident",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        },
+        {
+          "kind": "engineering",
+          "x": 605,
+          "y": 160,
+          "w": 535,
+          "h": 475,
+          "caption": "",
+          "font": "mono",
+          "engineering": {
+            "view": "overview",
+            "scenario": "cascade",
+            "seed": 761,
+            "throttle": 75
+          }
+        }
+      ]
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 12
+    },
+    {
+      "mode": "compose:s2",
+      "seconds": 12
+    },
+    {
+      "mode": "compose:s3",
+      "seconds": 16
+    },
+    {
+      "mode": "compose:s4",
+      "seconds": 20
+    },
+    {
+      "mode": "compose:s5",
+      "seconds": 20
+    },
+    {
+      "mode": "compose:s6",
+      "seconds": 40
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "DAMAGE CONTROL DRILL",
+  "font": "mono",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": true,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "mctlData": {},
+  "kpData": null,
+  "eventRule": {
+    "kind": "",
+    "vehicle": "",
+    "duration": 5,
+    "message": ""
+  }
+}
