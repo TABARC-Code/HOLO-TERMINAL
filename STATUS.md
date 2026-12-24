@@ -32,6 +32,7 @@ Most of the old v0.20 wish list is done. Not all of it, but most.
 | 0.30 | Globify's map reading |
 | 0.31 | Portrait stacking |
 | 0.32 | Live air traffic |
+| 0.33 | Painted worlds, and a kiosk that runs its own bridge |
 
 The details are in [MANUAL.md](MANUAL.md).
 
@@ -54,6 +55,5 @@ You'll want Chromium at `/usr/bin/chromium`. Last run was on Linux, with Python 
 ## Next
 
 1. Get it on the Pi with a proper screen. That's where it's meant to live.
-2. Teach the kiosk to start the bridge with `--air`, so traffic survives a reboot.
 
 Author: TABARC-Code

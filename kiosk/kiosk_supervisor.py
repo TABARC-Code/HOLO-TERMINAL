@@ -10,6 +10,7 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -22,6 +23,9 @@ MAX_STATUS = 4096
 POLL = 5
 RESTART_DELAY = 15
 FRESH_MS = 20000
+# Slow enough that a broken bridge can't chew through a data feed's daily allowance.
+BRIDGE_DELAY = 60
+BRIDGE_SCRIPT = Path(__file__).resolve().parents[1]/'mctl_bridge.py'
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -149,6 +153,54 @@ class Browser:
             self.profile = None
 
 
+class Bridge:
+    """A one-box kiosk runs its own controller, so look after that too."""
+    def __init__(self, port, deployment, db=None, air=False):
+        self.command = [sys.executable, str(BRIDGE_SCRIPT), '--port', str(port), '--deployment', str(deployment)]
+        if db:
+            self.command += ['--db', str(db)]
+        if air:
+            self.command.append('--air')
+        self.process = None
+        self.next_start = 0
+
+    def alive(self):
+        return self.process is not None and self.process.poll() is None
+
+    def step(self, now, answering):
+        """Start it if it's due. A controller that's already answering is left to get on with it."""
+        if answering or self.alive() or now < self.next_start:
+            return False
+        self.stop()
+        self.next_start = now + BRIDGE_DELAY
+        self.process = subprocess.Popen(self.command, start_new_session=True)
+        return True
+
+    def stop(self):
+        proc, self.process = self.process, None
+        if proc is None or proc.poll() is not None:
+            return
+        proc.terminate()
+        try:
+            proc.wait(timeout=8)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=3)
+
+
+def bridge_from(args):
+    if not (args.air or args.deployment or args.db):
+        return None
+    if args.deployment is None:
+        raise ValueError('--air and --db need --deployment, so the kiosk knows what to show')
+    if not (args.air or args.db):
+        raise ValueError('--deployment needs --air, --db, or both')
+    for file in (args.deployment, args.db):
+        if file is not None and not file.is_file():
+            raise ValueError(f'No such file: {file}')
+    return Bridge(args.port, args.deployment.resolve(), args.db and args.db.resolve(), args.air)
+
+
 def executable(name):
     result = shutil.which(name) if name else next((path for candidate in ('chromium','chromium-browser','google-chrome') if (path := shutil.which(candidate))), None)
     if result is None:
@@ -169,6 +221,7 @@ def run(args):
         if not file.is_file() or file.suffix.lower() not in ('.html', '.htm'):
             raise ValueError('Fallback must be an existing trusted local HTML file')
         fallback = file.as_uri()
+    bridge = bridge_from(args)
     root = Path(os.environ.get('XDG_RUNTIME_DIR') or (Path.home()/'.local/state'))/'holo-terminal'/monitor
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     # Reject a shared or foreign-owned profile root. No other user's browser is touched.
@@ -191,6 +244,12 @@ def run(args):
         try:
             while not stopped.is_set():
                 status = probe(args.port, monitor)
+                if bridge is not None:
+                    try:
+                        if bridge.step(time.monotonic(), status is not None):
+                            print(f'{monitor}: starting the bridge', flush=True)
+                    except OSError as exc:
+                        print(f'{monitor}: bridge launch failed: {exc}', flush=True)
                 if stopped.is_set():
                     break
                 state = 'controller ready' if status is not None else 'controller/assignment unavailable'
@@ -210,6 +269,8 @@ def run(args):
                 stopped.wait(POLL)
         finally:
             browser.stop()
+            if bridge is not None:
+                bridge.stop()
 
 
 def main():
@@ -219,6 +280,9 @@ def main():
     parser.add_argument('--browser', help='Trusted Chromium executable (detected by default)')
     parser.add_argument('--fallback', type=Path, help='Optional trusted local portable HTML while controller unavailable at startup')
     parser.add_argument('--watchdog', type=int, default=90, help='Seconds of controller availability without fresh check-ins before restarting; 0 disables')
+    parser.add_argument('--air', action='store_true', help='Start the bridge here, with live aircraft (needs --deployment)')
+    parser.add_argument('--deployment', type=Path, help='Start the bridge here with this monitor list')
+    parser.add_argument('--db', type=Path, help='MCTL recording for the bridge started here')
     args = parser.parse_args()
     if not ID.fullmatch(args.monitor) or not 1 <= args.port <= 65535 or (args.watchdog != 0 and not 60 <= args.watchdog <= 600):
         parser.error('Invalid monitor ID, port or watchdog (0 or 60–600 seconds)')

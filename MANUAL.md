@@ -419,6 +419,17 @@ You still need to restart the bridge to change the event rule.
 
 For a spare Linux box or a Raspberry Pi that does nothing but show one screen. It needs Python 3.11+, a desktop that's logged in, and Chromium. The kiosk supervisor opens your display, keeps an eye on it and brings it back if it falls over.
 
+### One box doing the lot
+
+If the screen's on its own, the supervisor can run the bridge for you, live traffic and all:
+
+```sh
+python3 ~/holo-terminal/kiosk/kiosk_supervisor.py --monitor survey --air \
+  --deployment ~/holo-terminal/examples/planet-deployment.json
+```
+
+That's the planet reel, straight out of the box. Point `--deployment` at your own monitor list for your own screens, add `--db` for an MCTL recording, and tick **Live air traffic** in the project before you save it, or there won't be any. If the bridge dies it's restarted after a minute, and it's shut down along with the supervisor. For it to start by itself, use `kiosk/holo-kiosk-planets.desktop.example`, edited as in step 4, and skip the tunnel.
+
 ### 1. The controller
 
 Run the bridge with your monitor list, as above. Everything's still managed from there.
@@ -619,5 +630,27 @@ The data comes from [adsb.lol](https://www.adsb.lol/) under the ODbL, so leave t
 It's set dressing. Don't navigate by it.
 
 Test: `python tests/air.py`
+
+Author: TABARC-Code
+
+## Painted worlds (0.33)
+
+Nine planets to put under all that traffic, in `planets/`. They're my own, with the soft matte-painting look of late-seventies space films.
+
+| File | World |
+|---|---|
+| `karsh.jpg` | Desert: dune seas and rock shelves |
+| `vell.jpg` | Ice, split with crevasses |
+| `obrin.jpg` | City from pole to pole, lit avenues |
+| `mirrow.jpg` | Swamp under mist |
+| `cinder.jpg` | Black rock and lava |
+| `thalass.jpg` | Ocean with island chains |
+| `veyra.jpg` | Forest moon |
+| `haddo.jpg` | Banded gas giant with a storm |
+| `pell.jpg` | Dead grey moon |
+
+Load one with the **Planet map** picker. Or load `examples/planet-reel.json`, which tours the eight planets, 25 seconds each, with traffic switched on.
+
+They're ordinary 2:1 maps, so they'll go straight into [Globify](https://github.com/TABARC-Code/globified) too. Want different coastlines? Change the seeds in `planets/make_planets.py` and run it (needs `numpy` and `pillow`), then `planets/make_reel.py` to rebuild the reel.
 
 Author: TABARC-Code

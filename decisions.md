@@ -62,3 +62,5 @@
 - v0.31: stacking is opt-in and only moves parts on screen, never in the project. A landscape layout someone fiddled with for an hour shouldn't get rearranged behind their back.
 - v0.32: the bridge fetches aircraft, not the page. One polite client, however many screens, and the daily allowance survives.
 - v0.32: invented worlds keep real latitude and longitude. Matching coastlines doesn't matter; a planet that looks busy does.
+- v0.33: the kiosk only starts a bridge when asked, and leaves one that's already answering alone. Two-machine setups carry on as before.
+- v0.33: planets are painted by a script from seeds, so they're mine to license and anyone can make more.

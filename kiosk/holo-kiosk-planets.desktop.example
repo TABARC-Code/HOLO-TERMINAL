@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=HOLO Terminal planet survey
+Comment=One box, one screen: starts the bridge with live traffic, then the display
+Exec=/usr/bin/python3 /home/display/holo-terminal/kiosk/kiosk_supervisor.py --monitor survey --air --deployment /home/display/holo-terminal/examples/planet-deployment.json --fallback /home/display/holo-terminal/kiosk/standby.html
+Terminal=false

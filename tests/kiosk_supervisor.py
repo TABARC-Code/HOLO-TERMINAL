@@ -4,7 +4,9 @@ import json, tempfile, threading, time, urllib.request, urllib.error, sys, os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from kiosk.kiosk_supervisor import Policy, Browser, probe
+from kiosk.kiosk_supervisor import Policy, Browser, Bridge, bridge_from, probe, BRIDGE_DELAY
+from types import SimpleNamespace
+import socket
 from mctl_bridge import server
 from monitor_deploy import Deployment
 
@@ -99,4 +101,28 @@ with tempfile.TemporaryDirectory() as tmp:
         child=browser.process
     finally:browser.stop()
     assert child.poll() is not None and not profile.exists()
+# A kiosk can run the bridge itself: started once, left alone if one's answering, restarted slowly, stopped cleanly.
+def options(**kw):
+    return SimpleNamespace(**{'air':False,'deployment':None,'db':None,'port':8765,**kw})
+manifest=ROOT/'examples/planet-deployment.json'
+assert bridge_from(options()) is None
+for wrong in [options(air=True),options(deployment=manifest),options(air=True,deployment=ROOT/'nope.json')]:
+    try:bridge_from(wrong);raise AssertionError('accepted')
+    except ValueError:pass
+with socket.socket() as s:
+    s.bind(('127.0.0.1',0));port=s.getsockname()[1]
+bridge=bridge_from(options(air=True,deployment=manifest,port=port))
+assert bridge.command[-1]=='--air'
+assert not bridge.step(0,True) and bridge.process is None
+try:
+    assert bridge.step(0,False) and bridge.alive() and not bridge.step(1000,False)
+    for _ in range(100):
+        if probe(port,'survey'):break
+        time.sleep(.1)
+    assert probe(port,'survey')
+    child=bridge.process;child.kill();child.wait()
+    assert not bridge.step(BRIDGE_DELAY-1,False) and bridge.step(BRIDGE_DELAY,False)
+    child=bridge.process
+finally:bridge.stop()
+assert child.poll() is not None
 print('PASS: fallback, outage preservation, watchdog, crash backoff, HTTP readiness, no forged presence, redirect rejection, actual isolated process launch and cleanup.')

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "project": "planet-reel.json",
+  "epoch": "2026-12-24T00:00:00Z",
+  "monitors": [
+    {"id": "survey", "label": "Sector survey", "role": "reel", "offset": 0, "live": false}
+  ]
+}
