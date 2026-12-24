@@ -1,4 +1,4 @@
-# Where it's got to (v0.31)
+# Where it's got to (v0.33)
 
 Most of the old v0.20 wish list is done. Not all of it, but most.
 

@@ -1,4 +1,4 @@
-# HOLO//TERMINAL 0.31
+# HOLO//TERMINAL 0.33
 
 The long version. If you just want to see something move, open `index.html`, pick a screen and press **Run display**. Escape or a double-click brings the workshop back.
 
@@ -611,7 +611,7 @@ Real aircraft, moving over your made-up planet. They're at their true latitude a
 
 Start the bridge with traffic turned on:
 
-```
+```sh
 python3 mctl_bridge.py --air
 ```
 
