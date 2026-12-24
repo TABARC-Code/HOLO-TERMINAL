@@ -20,3 +20,7 @@ remain accepted.
 Ten executable suites passed. Canvas operations were tested through mock drawing
 primitives, not rendered pixels. The drill is a fictional timeline and model,
 not real engineering or safety advice.
+
+## Current results
+
+Results for v0.27 are in [STATUS.md](STATUS.md).

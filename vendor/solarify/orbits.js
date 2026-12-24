@@ -3,6 +3,7 @@
  * Inspected tree: 956275cad2edeb7c5c4956094ba675e367fae407
  * NASA JPL approximate major-planet elements, Table 1 (1800-2050).
  * J2000 ecliptic coordinates in AU; Earth is the Earth-Moon barycentre.
+ * HOLO change: eccentric orbits (e >= 0.8) start the Kepler solver at pi, so Newton can't run away.
  * Licence: see vendor/solarify/LICENSE. This notice is also embedded in index.html.
  */
 (function(root,factory){
@@ -25,7 +26,7 @@ const ELEMENTS={
 };
 function norm180(r){r%=TAU;if(r>Math.PI)r-=TAU;if(r< -Math.PI)r+=TAU;return r}
 function elementsAt(el,T){return {a:el.a[0]+el.a[1]*T,e:el.e[0]+el.e[1]*T,I:(el.I[0]+el.I[1]*T)*DEG,L:(el.L[0]+el.L[1]*T)*DEG,lp:(el.lp[0]+el.lp[1]*T)*DEG,ln:(el.ln[0]+el.ln[1]*T)*DEG}}
-function solveKepler(M,e){let E=M+e*Math.sin(M);for(let i=0;i<30;i++){let dE=(M-(E-e*Math.sin(E)))/(1-e*Math.cos(E));E+=dE;if(Math.abs(dE)<1e-11)break}return E}
+function solveKepler(M,e){let E=e<.8?M+e*Math.sin(M):Math.sign(M)*Math.PI;for(let i=0;i<60;i++){let dE=(M-(E-e*Math.sin(E)))/(1-e*Math.cos(E));E+=dE;if(Math.abs(dE)<1e-11)break}return E}
 function toEcliptic(xp,yp,w,I,ln,out={}){let cw=Math.cos(w),sw=Math.sin(w),cn=Math.cos(ln),sn=Math.sin(ln),ci=Math.cos(I),si=Math.sin(I);out.x=(cw*cn-sw*sn*ci)*xp+(-sw*cn-cw*sn*ci)*yp;out.y=(cw*sn+sw*cn*ci)*xp+(-sw*sn+cw*cn*ci)*yp;out.z=sw*si*xp+cw*si*yp;return out}
 function heliocentric(el,T,out={}){let s=elementsAt(el,T),E=solveKepler(norm180(s.L-s.lp),s.e);return toEcliptic(s.a*(Math.cos(E)-s.e),s.a*Math.sqrt(1-s.e*s.e)*Math.sin(E),s.lp-s.ln,s.I,s.ln,out)}
 function jdFromDate(d){return d.getTime()/86400000+JD_UNIX}

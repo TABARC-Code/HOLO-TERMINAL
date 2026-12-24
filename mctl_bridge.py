@@ -18,6 +18,7 @@ from monitor_deploy import Deployment, DeploymentRuntime
 
 APP = Path(__file__).resolve().with_name('index.html')
 MAX_BYTES = 4 * 1024 * 1024
+CHUNK = 64 * 1024
 # Keep each feed bounded. The recorder can grow quite quickly.
 TABLES = {
     'state': ('vehicle,source,t_utc,frame,rx,ry,rz,vx,vy,vz,quality', 't_utc', 4000),
@@ -176,9 +177,11 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_error(409, 'Deployment changed')
                 else:
                     try:
-                        self.reply(200, deployment.launch(key).encode(), 'application/json')
+                        body = deployment.launch(key).encode()
                     except ValueError:
                         self.send_error(503, 'Project unavailable')
+                        return
+                    self.reply(200, body, 'application/json')
         elif self.path.startswith('/monitor/') and self.server.deployment is not None:
             key = self.path.removeprefix('/monitor/')
             deployment = self.server.deployment.snapshot()
@@ -186,14 +189,17 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404)
                 return
             try:
-                self.reply(200, deployment.page(key, APP.read_text(encoding='utf-8')), 'text/html; charset=utf-8')
+                body = deployment.page(key, APP.read_text(encoding='utf-8'))
             except (OSError, ValueError):
                 self.send_error(503, 'Display unavailable')
+                return
+            self.reply(200, body, 'text/html; charset=utf-8')
         elif self.path == '/api/mctl/v1/snapshot':
             try:
-                self.reply(200, self.server.feed.read(), 'application/json')
+                status, body = 200, self.server.feed.read()
             except (sqlite3.Error, ValueError, OSError):
-                self.reply(503, b'{"error":"Recording unavailable or invalid"}', 'application/json')
+                status, body = 503, b'{"error":"Recording unavailable or invalid"}'
+            self.reply(status, body, 'application/json')
         else:
             self.send_error(404)
 
@@ -207,7 +213,19 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Frame-Options','DENY')
         self.send_header('Referrer-Policy','no-referrer')
         self.end_headers()
-        self.wfile.write(body)
+        # The socket timeout covers a whole sendall(). Send in pieces, so a big project
+        # on slow Wi-Fi gets ten seconds per piece rather than ten seconds in total.
+        view = memoryview(body)
+        try:
+            for start in range(0, len(view), CHUNK):
+                self.wfile.write(view[start:start + CHUNK])
+        except OSError:
+            self.close_connection = True  # The monitor went away. Nothing useful left to say.
+
+    def log_request(self, code='-', size='-'):
+        # Monitors poll every few seconds. Successful polls would fill a disk eventually.
+        if code != 200 or not self.path.startswith('/api/'):
+            super().log_request(code, size)
 
 
 class BoundedServer(ThreadingHTTPServer):
@@ -264,7 +282,11 @@ if __name__ == '__main__':
             rule = validate_rule(json.loads(args.event_rule.read_text()))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
-    with server(args.db,args.port,rule,deployment) as httpd:
+    try:
+        httpd = server(args.db,args.port,rule,deployment)
+    except (OSError, OverflowError) as exc:
+        parser.error(f'Cannot listen on 127.0.0.1:{args.port}: {exc}')
+    with httpd:
         print(f'HOLO//TERMINAL: http://127.0.0.1:{httpd.server_port}/',flush=True)
         if deployment:
             print(f'Monitor directory: http://127.0.0.1:{httpd.server_port}/monitors',flush=True)

@@ -6,6 +6,9 @@ sys.path.insert(0,str(ROOT))
 from monitor_deploy import Deployment
 from mctl_bridge import server
 
+if os.geteuid()==0:
+    raise SystemExit('kiosk_integration.py needs a non-root user: the supervisor refuses to run as root.')
+
 with tempfile.TemporaryDirectory() as td:
     root=Path(td)
     project=root/'project.json';project.write_bytes((ROOT/'examples/mctl-fleet.json').read_bytes())

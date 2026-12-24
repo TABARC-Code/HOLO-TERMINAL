@@ -114,7 +114,8 @@ class Browser:
 
     def start(self, url):
         self.stop()
-        self.profile = tempfile.TemporaryDirectory(prefix='chromium-', dir=self.directory)
+        self.profile = tempfile.TemporaryDirectory(prefix='chromium-', dir=self.directory,
+                                                   ignore_cleanup_errors=True)  # Chromium's helpers can still be writing.
         args = [self.executable, '--kiosk', '--no-first-run', '--no-default-browser-check',
                 '--user-data-dir=' + self.profile.name, url]
         try:

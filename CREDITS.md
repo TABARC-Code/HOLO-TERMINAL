@@ -66,6 +66,10 @@ The shared bridge independently reads MCTL recorder data by LiamDroog (GPL-3.0-o
 
 The optional `build_solarify.py` includes the original `src/tables.js` and `src/system.js` from a user-supplied trusted checkout of [Solarify by TABARC-Code](https://github.com/TABARC-Code/Solarify), MIT. It embeds the upstream licence and source SHA-256 fingerprints in the output HTML. The base distribution does not include these two upstream modules. `solarify_adapter.js` is the shared HOLO conversion layer, credited in its own source. MCTL attribution is unchanged.
 
+## v0.27
+
+The embedded Solarify Kepler solver now starts at pi for eccentricities of 0.8 and above, because the original starting guess could diverge. This is a HOLO change, noted in the source; the method, element table and MIT notice are unchanged.
+
 ## v0.22
 
 Managed monitor assignments and the launch directory are independent HOLO//TERMINAL code. The read-only MCTL recording bridge continues to credit LiamDroog (GPL-3.0-or-later); Solarify by TABARC-Code (MIT) and existing Globify references are unchanged. SSH port forwarding uses an externally installed SSH client/server; no SSH implementation, binaries or keys are bundled.
