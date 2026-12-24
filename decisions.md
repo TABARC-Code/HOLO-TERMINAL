@@ -56,4 +56,4 @@
 - v0.27: edit parts in place. Swap the object and a slow import can't find its part any more.
 - v0.27: start the Kepler solver at pi once e hits 0.8. Solarify does the same now.
 - v0.27: warn about unsaved work, but don't autosave. A project can hit 48 MB, and I don't trust browser storage with that.
-- v0.28: AUSPEX plots recorded samples only. No pass prediction until there's a proper propagator, because a guessed pass looks just as convincing as a real one.
+- v0.28: the sensor sweep plots recorded samples only. No pass prediction until there's a proper propagator, because a guessed pass looks just as convincing as a real one.

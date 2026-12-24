@@ -7,10 +7,10 @@
       "y": 120,
       "w": 1090,
       "h": 560,
-      "caption": "AUSPEX SCAN",
+      "caption": "SENSOR SWEEP",
       "font": "mono",
       "mctl": {
-        "mode": "auspex",
+        "mode": "sweep",
         "target": "iss",
         "source": "",
         "alias": "TRANSPORT 01",
@@ -36,7 +36,7 @@
   "screens": [
     {
       "id": "s1",
-      "name": "AUSPEX SCAN",
+      "name": "SENSOR SWEEP",
       "parts": [
         {
           "kind": "mctl",
@@ -44,10 +44,10 @@
           "y": 120,
           "w": 1090,
           "h": 560,
-          "caption": "AUSPEX SCAN",
+          "caption": "SENSOR SWEEP",
           "font": "mono",
           "mctl": {
-            "mode": "auspex",
+            "mode": "sweep",
             "target": "iss",
             "source": "",
             "alias": "TRANSPORT 01",
@@ -98,7 +98,7 @@
   "assets": [],
   "layout": "compose",
   "theme": "ice",
-  "name": "AUSPEX WATCH",
+  "name": "SENSOR WATCH",
   "font": "matrix",
   "speed": "0.45",
   "glow": "3",

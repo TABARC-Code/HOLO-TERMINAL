@@ -28,7 +28,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     assert look(R+500, 0, 0, frame='GCRF', t=1000)['el'] != look(R+500, 0, 0, frame='GCRF', t=44082)['el']
 
     page.select_option('#layout', 'compose'); page.select_option('#kind', 'mctl'); page.click('#add')
-    page.select_option('#mctlMode', 'auspex')
+    page.select_option('#mctlMode', 'sweep')
     assert page.is_visible('#mctlLat') and page.is_visible('#mctlRoster')
     assert page.input_value('#mctlLat') == '51.48'
     page.fill('#mctlLat', '0'); page.fill('#mctlLon', '0'); page.fill('#mctlRoster', 'iss | Transport 01\nfar\nmissing')
@@ -38,7 +38,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     page.fill('#mctlLat', '0')
     run('''()=>{let n=Date.now()/1000,row=(id,t,x,y)=>[id,'OEM',t,'ITRF',x,y,0,0,7,0,'q'];
       setMctl(validateMctl({state:{received:Date.now(),origin:'bridge',rows:[row('iss',n-60,6800,500),row('iss',n-1,6878,0),row('far',n-400,-7000,0)]}}))}''')
-    tracks = run('auspexTracks(parts[selected].mctl).map(t=>[t.id,t.status,t.look&&Math.round(t.look.el),t.looks.length])')
+    tracks = run('sweepTracks(parts[selected].mctl).map(t=>[t.id,t.status,t.look&&Math.round(t.look.el),t.looks.length])')
     assert tracks[0][:2] == ['iss', 'RECENT'] and tracks[0][2] == 90 and tracks[0][3] == 2
     assert tracks[1][1] == 'STALE' and tracks[1][2] < 0 and tracks[2] == ['missing', 'NO DATA', None, 0]
     # Every size draws, including ones with no room for a dial.
@@ -53,9 +53,10 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     other = browser.new_page(); other.on('pageerror', lambda e: errors.append(str(e)))
     other.set_content(dest.read_text()); other.wait_for_function('mctlData.state?.rows.length===3')
     kept = other.evaluate("parts.find(p=>p.kind==='mctl').mctl")
-    assert (kept['mode'], kept['lat'], kept['lon']) == ('auspex', 0, 0)
-    example = json.loads((ROOT/'examples/mctl-auspex.json').read_text())
-    assert run("async d=>{await apply(d);return parts.find(p=>p.kind==='mctl').mctl.mode}", example) == 'auspex'
+    assert (kept['mode'], kept['lat'], kept['lon']) == ('sweep', 0, 0)
+    example = json.loads((ROOT/'examples/mctl-sensor-sweep.json').read_text())
+    assert run("async d=>{await apply(d);return parts.find(p=>p.kind==='mctl').mctl.mode}", example) == 'sweep'
+    assert run("mctlSettings({mode:'auspex'}).mode") == 'sweep'
     assert not errors, errors
     browser.close()
 print('Passed: sky plot geometry, observer validation, track status, small sizes, portable export and example project.')

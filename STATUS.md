@@ -5,7 +5,7 @@ Most of the old v0.20 wish list is done. Not all of it, but most.
 | Thing | Where it's at |
 |---|---|
 | Shared events and data across screens | Done. Loopback only, and that's on purpose |
-| AUSPEX sky plot | Done in v0.28. No pass prediction |
+| Sensor sweep sky plot | Done in v0.28. No pass prediction |
 | Rings and asteroid belts | Done. Ring sizes are for looks |
 | Moon textures | Done in v0.21 |
 | More retro instruments | Done. Engineering deck in v0.25, damage control in v0.26 |
