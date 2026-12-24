@@ -30,7 +30,7 @@ Want to see something happen? Load `examples/cascade-reel.json`. It's a two-minu
 | [decisions.md](decisions.md) | Why it's built this way |
 | [CREDITS.md](CREDITS.md) | Whose work this stands on |
 
-A fair warning: the simulated readings are labelled SIMULATED for a reason, and the orbital stuff is for looking at, not navigating by.
+A fair warning: the simulated readings are labelled SIMULATED for a reason, and the orbital stuff is for looking at, not navigating by. In an ideal word should not have to say this, but frag me. People are dumb.
 
 ## Licence
 
