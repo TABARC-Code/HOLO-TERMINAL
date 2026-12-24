@@ -58,3 +58,4 @@
 - v0.27: warn about unsaved work, but don't autosave. A project can hit 48 MB, and I don't trust browser storage with that.
 - v0.28: the sensor sweep plots recorded samples only. No pass prediction until there's a proper propagator, because a guessed pass looks just as convincing as a real one.
 - v0.29: draw the textured globe with a tiny shader of our own, not three.js. One file stays one file, and the old path covers anything without a graphics chip.
+- v0.30: convert a map once to plain 2:1 when it loads or its reading changes, so the renderers don't each need to know about Mercator.

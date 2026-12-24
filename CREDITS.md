@@ -14,6 +14,8 @@ HOLO//TERMINAL v0.10 implements an independent JavaScript CSV reader and display
 
 ## Globify
 
+Since v0.30 the Mercator reading, latitude span and polar caps are adapted from Globify (MIT, copyright 2026 Viruzodro). Its licence sits beside that code in `index.html`, so it travels with portable exports.
+
 [TABARC-Code/globified](https://github.com/TABARC-Code/globified) inspired the planetary display. This package draws planets with its own WebGL and Canvas 2D code, not Globify's implementation.
 
 ## Scientific data

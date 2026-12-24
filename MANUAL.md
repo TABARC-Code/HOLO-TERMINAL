@@ -1,4 +1,4 @@
-# HOLO//TERMINAL 0.29
+# HOLO//TERMINAL 0.30
 
 The long version. If you just want to see something move, open `index.html`, pick a screen and press **Run display**. Escape or a double-click brings the workshop back.
 
@@ -568,8 +568,20 @@ Test: `python tests/sensor_sweep.py`
 
 Your planet maps are now drawn by the graphics chip, at whatever size the globe is on screen. They used to top out at 256 pixels across, which showed. There's nothing to switch on. No usable graphics chip? It quietly goes back to the old way.
 
-It's still my own drawing code. Globify's Mercator reading, latitude span and polar caps aren't in here, so bring a 2:1 equirectangular map.
+The drawing code is still mine. For maps that aren't 2:1, see below.
 
 Test: `python tests/globe_gpu.py`
+
+## Mercator, latitude span and polar caps (0.30)
+
+Borrowed from [Globify](https://github.com/TABARC-Code/globified). Load a map and three settings appear under it.
+
+- **How to read this map.** Equirectangular or Mercator. Picking one sets the span that keeps shapes honest.
+- **Latitude span.** How far from the equator your sheet reaches, each way. Changed your mind? **Use the undistorted span** puts it back.
+- **Polar caps.** Whatever the sheet doesn't cover gets the average colour of its top and bottom edges, a smear of those edges, or two colours you choose.
+
+The settings stick to the map, not the screen, so every screen using it changes together. They're saved in the project and in portable exports. A plain 2:1 map needs none of this.
+
+Test: `python tests/map_reading.py`
 
 Author: TABARC-Code
