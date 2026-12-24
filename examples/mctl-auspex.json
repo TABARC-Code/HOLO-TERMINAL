@@ -1,0 +1,118 @@
+{
+  "version": 13,
+  "parts": [
+    {
+      "kind": "mctl",
+      "x": 55,
+      "y": 120,
+      "w": 1090,
+      "h": 560,
+      "caption": "AUSPEX SCAN",
+      "font": "mono",
+      "mctl": {
+        "mode": "auspex",
+        "target": "iss",
+        "source": "",
+        "alias": "TRANSPORT 01",
+        "roster": [
+          {
+            "id": "iss",
+            "alias": "TRANSPORT 01"
+          },
+          {
+            "id": "hubble",
+            "alias": "SURVEY 02"
+          },
+          {
+            "id": "tiangong",
+            "alias": "STATION 03"
+          }
+        ],
+        "lat": 51.48,
+        "lon": 0
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "s1",
+      "name": "AUSPEX SCAN",
+      "parts": [
+        {
+          "kind": "mctl",
+          "x": 55,
+          "y": 120,
+          "w": 1090,
+          "h": 560,
+          "caption": "AUSPEX SCAN",
+          "font": "mono",
+          "mctl": {
+            "mode": "auspex",
+            "target": "iss",
+            "source": "",
+            "alias": "TRANSPORT 01",
+            "roster": [
+              {
+                "id": "iss",
+                "alias": "TRANSPORT 01"
+              },
+              {
+                "id": "hubble",
+                "alias": "SURVEY 02"
+              },
+              {
+                "id": "tiangong",
+                "alias": "STATION 03"
+              }
+            ],
+            "lat": 51.48,
+            "lon": 0
+          }
+        }
+      ],
+      "style": {
+        "theme": "ice",
+        "designation": "EARTH DATA / PROP DISPLAY",
+        "font": "matrix",
+        "mapMode": "none",
+        "mapId": null
+      }
+    }
+  ],
+  "activeScreen": "s1",
+  "transition": "cut",
+  "interruption": {
+    "enabled": false,
+    "mode": "alert",
+    "every": 60,
+    "duration": 5
+  },
+  "sequence": [
+    {
+      "mode": "compose:s1",
+      "seconds": 30
+    }
+  ],
+  "mapId": null,
+  "fontId": null,
+  "assets": [],
+  "layout": "compose",
+  "theme": "ice",
+  "name": "AUSPEX WATCH",
+  "font": "matrix",
+  "speed": "0.45",
+  "glow": "3",
+  "scan": true,
+  "cycle": false,
+  "format": "native",
+  "trail": "0",
+  "beam": false,
+  "kpData": null,
+  "mctlData": {},
+  "eventRule": {
+    "kind": "EclipseEntry",
+    "vehicle": "iss",
+    "duration": 5,
+    "message": "CONTACT ILLUMINATION LOST"
+  }
+}

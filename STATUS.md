@@ -1,10 +1,11 @@
-# Where it's got to (v0.27)
+# Where it's got to (v0.28)
 
 Most of the old v0.20 wish list is done. Not all of it, but most.
 
 | Thing | Where it's at |
 |---|---|
 | Shared events and data across screens | Done. Loopback only, and that's on purpose |
+| AUSPEX sky plot | Done in v0.28. No pass prediction |
 | Rings and asteroid belts | Done. Ring sizes are for looks |
 | Moon textures | Done in v0.21 |
 | More retro instruments | Done. Engineering deck in v0.25, damage control in v0.26 |
@@ -16,7 +17,7 @@ Most of the old v0.20 wish list is done. Not all of it, but most.
 
 ## Tests
 
-32 suites, all passing. 27 Python, 5 Node.
+33 suites, all passing. 28 Python, 5 Node.
 
 I also threw 38,475 odd combinations of part, size, font and time at the renderer to see if it'd fall over. It didn't.
 

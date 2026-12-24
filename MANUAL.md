@@ -1,4 +1,4 @@
-# HOLO//TERMINAL 0.27
+# HOLO//TERMINAL 0.28
 
 The long version. If you just want to see something move, open `index.html`, pick a screen and press **Run display**. Escape or a double-click brings the workshop back.
 
@@ -551,5 +551,17 @@ Big projects get through on slow Wi-Fi. It was ten seconds for the whole file, w
 - The kiosk doesn't trip over Chromium when it's slow to shut down.
 
 Most of these have a check in `tests/regressions.py`, and `tests/bridge_browser.py` runs a real browser against the bridge with a made-up recording.
+
+## AUSPEX sky plot (0.28)
+
+What's over your head? Pick **AUSPEX sky plot** on an MCTL part and tell it where you're standing: latitude, with north positive, and longitude, with east positive. It starts at Greenwich.
+
+The middle of the dial is straight up and the outer ring is the horizon, with rings at 30 and 60 degrees. North's at the top, east's on the right. Each craft gets a number, its bearing (AZ), height above the horizon (EL), distance and the time of the record. Below the horizon, it says so and drops off the dial.
+
+It takes one vehicle or a roster of eight, from the same recordings or bridge as the other MCTL screens. The trail is where the craft has been. It doesn't predict passes, and it ignores the atmosphere bending light near the horizon. So point your shop display with it, not your antenna.
+
+`examples/mctl-auspex.json` is ready for your own data.
+
+Test: `python tests/auspex.py`
 
 Author: TABARC-Code

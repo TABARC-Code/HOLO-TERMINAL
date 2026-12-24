@@ -1,6 +1,6 @@
 # HOLO//TERMINAL
 
-Retro science-fiction computer screens for props, game tables and that monitor in the corner doing nothing. Version 0.27.
+Retro science-fiction computer screens for props, game tables and that monitor in the corner doing nothing. Version 0.28.
 
 Open `index.html` in a current browser. That's it. No server, no install, no build step, which is frankly how more software ought to behave.
 
@@ -15,7 +15,7 @@ Want to see something happen? Load `examples/cascade-reel.json`. It's a two-minu
 ## What's in here
 
 - An editor for screens, sequences and interruptions, with project save and single-file HTML export.
-- Instruments: planets, orbits, radar, wireframe ships, segmented readouts, NOAA Kp, and a simulated engineering deck.
+- Instruments: planets, orbits, an AUSPEX sky plot, radar, wireframe ships, segmented readouts, NOAA Kp, and a simulated engineering deck.
 - Real planet positions from [Solarify](https://github.com/TABARC-Code/Solarify), and fictional systems converted from it.
 - A read-only, loopback-only bridge for [MCTL](https://github.com/LiamDroog/mctl) recordings (Python 3.11+).
 - Managed multi-monitor playback and a Linux / Raspberry Pi kiosk supervisor.
