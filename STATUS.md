@@ -1,4 +1,4 @@
-# Where it's got to (v0.28)
+# Where it's got to (v0.29)
 
 Most of the old v0.20 wish list is done. Not all of it, but most.
 
@@ -11,13 +11,28 @@ Most of the old v0.20 wish list is done. Not all of it, but most.
 | More retro instruments | Done. Engineering deck in v0.25, damage control in v0.26 |
 | Multi-monitor over SSH, plus the kiosk supervisor | Built, v0.22 to v0.24 |
 | Solarify generator inside HOLO | Partly. `build_solarify.py` makes it from your own checkout |
-| Globify WebGL | Still to do |
+| Sharp WebGL globe | Done in v0.29. Globify's Mercator, latitude span and polar caps aren't in |
 | Live MCTL world state | Still to do |
 | A real Pi and a real CRT | Still to do |
 
+## What turned up when
+
+| Version | What |
+|---|---|
+| 0.16 to 0.18 | Solarify's made-up systems, moons, stars and travel |
+| 0.19 to 0.20 | Coordinated monitors, shared data and alerts |
+| 0.21 | Solarify projects straight in, plus moon maps |
+| 0.22 to 0.24 | Managed monitors, check-ins and the kiosk |
+| 0.25 to 0.26 | Engineering deck and damage control |
+| 0.27 | A big round of fixes |
+| 0.28 | Sensor sweep |
+| 0.29 | The sharper globe |
+
+The details are in [MANUAL.md](MANUAL.md).
+
 ## Tests
 
-33 suites, all passing. 28 Python, 5 Node.
+34 suites, all passing. 29 Python, 5 Node.
 
 I also threw 38,475 odd combinations of part, size, font and time at the renderer to see if it'd fall over. It didn't.
 

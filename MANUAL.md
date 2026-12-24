@@ -1,4 +1,4 @@
-# HOLO//TERMINAL 0.28
+# HOLO//TERMINAL 0.29
 
 The long version. If you just want to see something move, open `index.html`, pick a screen and press **Run display**. Escape or a double-click brings the workshop back.
 
@@ -563,5 +563,13 @@ It takes one vehicle or a roster of eight, from the same recordings or bridge as
 `examples/mctl-sensor-sweep.json` is ready for your own data.
 
 Test: `python tests/sensor_sweep.py`
+
+## A sharper planet (0.29)
+
+Your planet maps are now drawn by the graphics chip, at whatever size the globe is on screen. They used to top out at 256 pixels across, which showed. There's nothing to switch on. No usable graphics chip? It quietly goes back to the old way.
+
+It's still my own drawing code. Globify's Mercator reading, latitude span and polar caps aren't in here, so bring a 2:1 equirectangular map.
+
+Test: `python tests/globe_gpu.py`
 
 Author: TABARC-Code

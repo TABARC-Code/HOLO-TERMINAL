@@ -1,6 +1,6 @@
 # HOLO//TERMINAL
 
-Retro science-fiction computer screens for props, game tables and that monitor in the corner doing nothing. Version 0.28.
+Retro science-fiction computer screens for props, game tables and that monitor in the corner doing nothing. Version 0.29.
 
 Open `index.html` in a current browser. That's it. No server, no install, no build step, which is frankly how more software ought to behave.
 

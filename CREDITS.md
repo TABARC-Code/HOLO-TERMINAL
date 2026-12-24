@@ -14,7 +14,7 @@ HOLO//TERMINAL v0.10 implements an independent JavaScript CSV reader and display
 
 ## Globify
 
-[TABARC-Code/globified](https://github.com/TABARC-Code/globified) inspired the planetary display. This package currently uses its own Canvas 2D renderer, not Globify's WebGL implementation.
+[TABARC-Code/globified](https://github.com/TABARC-Code/globified) inspired the planetary display. This package draws planets with its own WebGL and Canvas 2D code, not Globify's implementation.
 
 ## Scientific data
 
