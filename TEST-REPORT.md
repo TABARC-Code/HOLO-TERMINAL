@@ -1,26 +1,15 @@
-# HOLO//TERMINAL v0.26 verification
+# v0.26 test notes
 
-Baseline: v0.25 retained source. New saves use version 26, previous projects
-remain accepted.
+These are the v0.26 notes, kept for the record. For where things are now, see [STATUS.md](STATUS.md).
 
-## Executed
+Ten suites passed on this run: five Node, five Python.
 
-- Full application JavaScript syntax check; Python compilation.
-- New cascade.cjs: 1,440 model samples across seed, throttle and every integer
-  second of a 120-second drill, plus fractional stage boundaries, exact repeat,
-  shared view equivalence, essential load shortage, allocation balance,
-  bounded environmental indices, persistent hull damage, isolation, recovery,
-  local and coordinated clock selection and finite mock drawing operations.
-- Existing engineering.cjs: 288 simulation samples and view checks.
-- Three other Node suites: managed_client.cjs, monitor_clock.cjs, solarify_export.cjs.
-- Five Python non-browser suites: bridge_limits.py, kiosk_integration.py,
-  kiosk_supervisor.py, monitor_health.py and shared_feed.py.
-- New cascade-reel.json accepted by managed deployment validation.
+The big one was `cascade.cjs`, which pokes the damage-control drill 1,440 different ways. Every second of the two minutes, different seeds, different throttle. It checks the power adds up, the hull stays broken once it's broken, and the same settings always give you the same disaster.
 
-Ten executable suites passed. Canvas operations were tested through mock drawing
-primitives, not rendered pixels. The drill is a fictional timeline and model,
-not real engineering or safety advice.
+`engineering.cjs` did another 288. The other three Node suites cover managed playback, the monitor clock and the Solarify export, and the Python ones cover the bridge, the kiosk and the shared feed. The new cascade reel loads as a managed project too.
 
-## Current results
+Drawing was checked with stand-in canvas calls rather than real pixels.
 
-Results for v0.27 are in [STATUS.md](STATUS.md).
+And it's a made-up drill. Don't go using it for actual engineering.
+
+Author: TABARC-Code

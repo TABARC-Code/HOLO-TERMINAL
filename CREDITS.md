@@ -68,7 +68,7 @@ The optional `build_solarify.py` includes the original `src/tables.js` and `src/
 
 ## v0.27
 
-The embedded Solarify Kepler solver now starts at pi for eccentricities of 0.8 and above, because the original starting guess could diverge. This is a HOLO change, noted in the source; the method, element table and MIT notice are unchanged.
+Solarify's Kepler solver now starts at pi for very stretched orbits (0.8 and up), because the old first guess could wander off. Solarify has the same fix. The method, the planet table and the MIT notice haven't changed.
 
 ## v0.22
 

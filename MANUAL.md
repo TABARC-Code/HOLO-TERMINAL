@@ -527,34 +527,37 @@ the example begins the drill and the reel together. Fixed local previews use
 the application's animation clock. All earlier project versions remain
 accepted; new saves use version 26.
 
-## v0.27: Review fixes
+## v0.27: Fixes, mostly
 
-No new project format. Saves still use version 26, and older files load as before.
+I went back through the lot and fixed what annoyed me. Your old projects still load, and saves are still version 26.
 
-**Workshop**
+**The workshop**
 
-- The preview is visible when you open the page, and stays put while you work down the sidebar. It used to sit well below the fold, which wasn't ideal for a preview.
-- Resizing a component to its limit and back no longer squashes it.
-- Plotter lettering: V, W, M and Y are readable, B, D and G don't pass for 8, O and 6, and `, ! ? ' ( ) % _` now draw instead of leaving a gap.
-- Clear planet map and Clear imported font take those assets out of the project.
-- Closing the tab with unsaved changes asks first. There's still no autosave.
-- Arrow keys no longer move components during coordinated playback.
-- Moving a component while its image or font is loading doesn't lose the import.
+The preview's finally on screen when you open the page, and it stays there while you scroll. It used to sit miles down, which is a daft place for a preview.
+
+- Shrink a part to nothing and back and it keeps its shape.
+- The plotter font got some love. V, W, M and Y look like letters now, and B, D and G don't pass for 8, O and 6. Commas, brackets, question marks and friends actually show up.
+- There's a button to clear the planet map, and one for the font.
+- Close the tab with unsaved work and it'll ask first. There's still no autosave, so do save.
+- Arrow keys leave parts alone while screens are running in step.
+- You can drag a part while its image is still loading without losing the image.
 
 **Playback**
 
-- An error in one drawing no longer stops the display for good. It keeps the last good picture, reports the fault and tries again on the next frame.
-- In local playback the cascading-failure drill now waits during scheduled interruptions, so it stays in step with the reel. Coordinated monitors still share plain elapsed time.
-- Recorder polling no longer wipes phosphor trails every two seconds.
-- The mouse pointer is hidden over a running display.
-- Very eccentric fictional orbits (0.8 and up) are placed properly.
+One bad drawing used to freeze the whole display. Not any more: it holds the last good picture, says what went wrong and has another go.
+
+- The damage drill waits for interruptions now, so it doesn't drift away from the reel. Screens running in step still go by plain elapsed time.
+- Phosphor trails survive the recorder polling. They were getting wiped every two seconds.
+- The mouse pointer hides while a display's running.
+- Very stretched orbits (0.8 and up) end up where they should.
 
 **Bridge and kiosk**
 
-- Large projects reach displays on slow links. The bridge used to allow ten seconds for the whole transfer; it now allows ten seconds for each 64 KB piece. The browser allows a minute for a project update.
-- A broken transfer closes cleanly, rather than having an error page written into the middle of the project.
-- Successful polls aren't logged, so an unattended controller doesn't slowly fill its disk.
-- A port already in use gives a plain message instead of a traceback.
-- The kiosk supervisor copes with Chromium still writing to its temporary profile at shutdown.
+Big projects get through on slow Wi-Fi. It was ten seconds for the whole file, which was mean. Now it's ten seconds for each 64 KB, and the browser waits a full minute for an update.
 
-Checks: `tests/regressions.py` has one for most of the above. `tests/bridge_browser.py` runs real Chromium against the real bridge, with a synthetic recording.
+- If a transfer breaks, it just stops. No more error page stuffed in the middle of your project.
+- Polls that work don't get logged, so the disk won't quietly fill up.
+- Port already taken? You get a plain message, not a wall of traceback.
+- The kiosk doesn't trip over Chromium when it's slow to shut down.
+
+Most of these have a check in `tests/regressions.py`, and `tests/bridge_browser.py` runs a real browser against the bridge with a made-up recording.

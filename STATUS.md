@@ -1,36 +1,26 @@
-# Where the project stands (v0.27)
+# Where it's got to (v0.27)
 
-This pulls together the v0.20 progress note, the release notes in [MANUAL.md](MANUAL.md), the v0.26 test report and the v0.27 code review of 23 December 2026. What the review fixed is listed at the end of the manual.
+Most of the old v0.20 wish list is done. Not all of it, but most.
 
-## The v0.20 list, revisited
+| Thing | Where it's at |
+|---|---|
+| Shared events and data across screens | Done. Loopback only, and that's on purpose |
+| Rings and asteroid belts | Done. Ring sizes are for looks |
+| Moon textures | Done in v0.21 |
+| More retro instruments | Done. Engineering deck in v0.25, damage control in v0.26 |
+| Multi-monitor over SSH, plus the kiosk supervisor | Built, v0.22 to v0.24 |
+| Solarify generator inside HOLO | Partly. `build_solarify.py` makes it from your own checkout |
+| Globify WebGL | Still to do |
+| Live MCTL world state | Still to do |
+| A real Pi and a real CRT | Still to do |
 
-| Item from v0.20 | Then | Now |
-|---|---|---|
-| Central event coordination | Done, local only | Done. Still loopback only, on purpose |
-| Shared scientific data | Done, local only | Done, same limit |
-| Planetary rings, asteroid belts | Done | Done. Ring sizes are illustrative |
-| Full regression run | Passed (19 suites) | Passed again (32 suites) |
-| Embedded Solarify generator | Blocked | Partly. `build_solarify.py` (v0.21) builds it from your own checkout. |
-| Individual moon textures | Outstanding | Done in v0.21 |
-| More retro instruments | Next | Done: engineering deck (v0.25), damage control and environment (v0.26) |
-| Secure distributed monitors | Next | Built: SSH forwarding, check-ins and kiosk supervisor (v0.22 to v0.24) |
-| Globify WebGL adapter | Outstanding | Outstanding |
-| Direct MCTL world-state feed | Outstanding | Outstanding |
-| Real Raspberry Pi and CRT | Outstanding | Outstanding |
+## Tests
 
-## Test run
+32 suites, all passing. 27 Python, 5 Node.
 
-All 32 suites pass: 27 Python and 5 Node. Two are new: `regressions.py` for the v0.27 fixes, and `bridge_browser.py`, which is a real browser talking to the real bridge.
+I also threw 38,475 odd combinations of part, size, font and time at the renderer to see if it'd fall over. It didn't.
 
-The renderer was also fuzzed with 38,475 combinations of component, size, lettering and time. Nothing threw.
-
-Environment: Linux, Python 3.13, Node 22, Playwright 1.63.0 with its bundled Chromium linked at `/usr/bin/chromium`.
-
-One catch. `tests/kiosk_integration.py` failed under root with a bare `AssertionError`, because the supervisor (quite rightly) refuses to run as root. It passes as an ordinary user. The test now says so instead of leaving you to guess.
-
-The six screens of `examples/cascade-reel.json` were also played on a controlled clock and looked at. Each drill stage landed on its screen, with no page errors and no clipped text that I could see.
-
-Run them yourself, as a normal user:
+Run them as a normal user, not root. The kiosk supervisor won't run as root and it's right not to, so its test won't either.
 
 ```sh
 pip install playwright pillow
@@ -38,11 +28,13 @@ for f in tests/*.py; do python "$f" || echo "FAIL $f"; done
 for f in tests/*.cjs; do node "$f" || echo "FAIL $f"; done
 ```
 
-## Worth doing next
+You'll want Chromium at `/usr/bin/chromium`. Last run was on Linux, with Python 3.13 and Node 22.
 
-1. Put it on the Pi and a real screen. That's where it's meant to live.
+## Next
+
+1. Get it on the Pi with a proper screen. That's where it's meant to live.
 2. Run the Solarify build from a real checkout.
-3. A proper portrait layout. At the moment it letterboxes.
-4. Choose a licence. The repo is public and has none for HOLO's own code, so nobody else may legally reuse it. Fine if that's what you want.
+3. Sort out portrait. It letterboxes at the moment, which looks a bit sad.
+4. Pick a licence. There isn't one for HOLO's own code yet, so for now you can look but you can't reuse it.
 
 Author: TABARC-Code
