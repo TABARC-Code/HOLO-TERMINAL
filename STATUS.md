@@ -53,6 +53,5 @@ You'll want Chromium at `/usr/bin/chromium`. Last run was on Linux, with Python 
 ## Next
 
 1. Get it on the Pi with a proper screen. That's where it's meant to live.
-2. Pick a licence. There isn't one for HOLO's own code yet, so for now you can look but you can't reuse it.
 
 Author: TABARC-Code

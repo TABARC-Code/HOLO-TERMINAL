@@ -32,4 +32,8 @@ Want to see something happen? Load `examples/cascade-reel.json`. It's a two-minu
 
 A fair warning: the simulated readings are labelled SIMULATED for a reason, and the orbital stuff is for looking at, not navigating by.
 
+## Licence
+
+MIT, so use it, change it, share it. Keep my name on it. Solarify and Globify code inside carries its own MIT notice, and [CREDITS.md](CREDITS.md) says who's who.
+
 Author: TABARC-Code
