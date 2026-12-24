@@ -1,4 +1,4 @@
-# HOLO//TERMINAL 0.30
+# HOLO//TERMINAL 0.31
 
 The long version. If you just want to see something move, open `index.html`, pick a screen and press **Run display**. Escape or a double-click brings the workshop back.
 
@@ -583,5 +583,13 @@ Borrowed from [Globify](https://github.com/TABARC-Code/globified). Load a map an
 The settings stick to the map, not the screen, so every screen using it changes together. They're saved in the project and in portable exports. A plain 2:1 map needs none of this.
 
 Test: `python tests/map_reading.py`
+
+## Portrait, stacked (0.31)
+
+A screen on its side used to show your landscape layout with acres of black above and below. Pick portrait, tick **Stack parts in portrait**, and a custom screen's parts are rearranged down the whole height, in reading order. More than four parts go two across. Each keeps its shape, so nothing gets stretched.
+
+Your layout isn't changed. Untick the box and it's where you left it. Dragging is off while stacked, since the parts aren't where they're saved, so arrange them first. The built-in preset screens and alerts stay as they were.
+
+Test: `python tests/portrait.py`
 
 Author: TABARC-Code
