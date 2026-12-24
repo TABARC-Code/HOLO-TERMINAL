@@ -22,6 +22,7 @@ Since v0.30 the Mercator reading, latitude span and polar caps are adapted from 
 
 NOAA Space Weather Prediction Center: [planetary Kp index](https://www.spaceweather.gov/products/planetary-k-index). The optional NOAA adapter is independent of MCTL.
 
+Since v0.32, live aircraft positions come from [adsb.lol](https://www.adsb.lol/), made available under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/). The bridge fetches them when started with `--air`. None are stored in this repository.
 
 ### v0.11 recording bridge
 

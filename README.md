@@ -1,6 +1,6 @@
 # HOLO//TERMINAL
 
-Retro science-fiction computer screens for props, game tables and that monitor in the corner doing nothing. Version 0.31.
+Retro science-fiction computer screens for props, game tables and that monitor in the corner doing nothing. Version 0.32.
 
 Open `index.html` in a current browser. That's it. No server, no install, no build step, which is frankly how more software ought to behave.
 
@@ -10,6 +10,8 @@ Open `index.html` in a current browser. That's it. No server, no install, no bui
 2. Pick a ready-made screen, or choose Custom composition and drag parts about.
 3. Press **Run display**. Escape or a double-click gets you back.
 
+For a planet with real traffic on it, run `python3 mctl_bridge.py --air` and open the address it prints, then tick **Live air traffic**.
+
 Want to see something happen? Load `examples/cascade-reel.json`. It's a two-minute damage-control drill: hull gets hit, coolant goes, the power bus browns out and you watch the habitat have a bad day. All made up. Please don't fly anything with it.
 
 ## What's in here
@@ -18,6 +20,7 @@ Want to see something happen? Load `examples/cascade-reel.json`. It's a two-minu
 - Instruments: planets, orbits, a sensor sweep sky plot, radar, wireframe ships, segmented readouts, NOAA Kp, and a simulated engineering deck.
 - Real planet positions from [Solarify](https://github.com/TABARC-Code/Solarify), and fictional systems converted from it.
 - A read-only, loopback-only bridge for [MCTL](https://github.com/LiamDroog/mctl) recordings (Python 3.11+).
+- Live air traffic dressed up as planetary traffic, with alien glyphs for call signs. Off until you tick it.
 - Managed multi-monitor playback and a Linux / Raspberry Pi kiosk supervisor.
 
 ## Where to read next

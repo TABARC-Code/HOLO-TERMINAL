@@ -15,6 +15,7 @@ import sqlite3
 import time
 import threading
 from monitor_deploy import Deployment, DeploymentRuntime
+from air_feed import AirFeed
 
 APP = Path(__file__).resolve().with_name('index.html')
 MAX_BYTES = 4 * 1024 * 1024
@@ -194,7 +195,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(503, 'Display unavailable')
                 return
             self.reply(200, body, 'text/html; charset=utf-8')
+        elif self.path == '/api/air/v1/snapshot' and self.server.air is not None:
+            self.reply(200, self.server.air.read(), 'application/json')
         elif self.path == '/api/mctl/v1/snapshot':
+            if self.server.feed is None:
+                self.reply(503, b'{"error":"No recording configured"}', 'application/json')
+                return
             try:
                 status, body = 200, self.server.feed.read()
             except (sqlite3.Error, ValueError, OSError):
@@ -256,22 +262,26 @@ class BoundedServer(ThreadingHTTPServer):
             self.slots.release()
 
 
-def server(path, port, rule=None, deployment=None):
+def server(path, port, rule=None, deployment=None, air=None):
     httpd = BoundedServer(('127.0.0.1',port), Handler)
     httpd.deployment = DeploymentRuntime(deployment) if deployment is not None else None
     httpd.db_path = path
-    httpd.feed = SharedFeed(path, rule)
+    httpd.feed = SharedFeed(path, rule) if path is not None else None
+    httpd.air = air
     return httpd
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--db',type=Path,required=True,help='Existing MCTL recording SQLite database')
+    parser.add_argument('--db',type=Path,help='Existing MCTL recording SQLite database')
+    parser.add_argument('--air',action='store_true',help='Fetch live aircraft from adsb.lol for the display')
     parser.add_argument('--port',type=int,default=8765)
     parser.add_argument('--event-rule',type=Path,help='Optional local JSON rule for shared alerts')
     parser.add_argument('--deployment',type=Path,help='Optional local monitor manifest')
     args = parser.parse_args()
-    if not args.db.is_file():
+    if args.db is None and not args.air:
+        parser.error('Give --db, --air, or both')
+    if args.db is not None and not args.db.is_file():
         parser.error('Choose an existing recording database')
     try:
         deployment = Deployment(args.deployment) if args.deployment else None
@@ -283,7 +293,7 @@ if __name__ == '__main__':
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     try:
-        httpd = server(args.db,args.port,rule,deployment)
+        httpd = server(args.db,args.port,rule,deployment,AirFeed() if args.air else None)
     except (OSError, OverflowError) as exc:
         parser.error(f'Cannot listen on 127.0.0.1:{args.port}: {exc}')
     with httpd:

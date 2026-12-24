@@ -593,3 +593,31 @@ Your layout isn't changed. Untick the box and it's where you left it. Dragging i
 Test: `python tests/portrait.py`
 
 Author: TABARC-Code
+
+## Live air traffic (0.32)
+
+Real aircraft, moving over your made-up planet. They're at their true latitude and longitude, so a jet coming into London might well touch down in an alien sea. Nobody watching will know, and it looks busy, which is the point.
+
+Start the bridge with traffic turned on:
+
+```
+python3 mctl_bridge.py --air
+```
+
+Add `--db` too if you've got an MCTL recording. Open the address it prints and tick **Live air traffic on planets and systems**. Untick it and they're gone.
+
+| Where | What you see |
+|---|---|
+| Globes and body surfaces | Aircraft with short trails, a pulsing ring on some of the ones climbing out or coming in |
+| Flat satellite maps | The same traffic as dots |
+| Sector chart, star systems, moons | Little shuttles hopping between worlds. Where they go is invented, how many follows the real traffic |
+
+Labels can be alien glyphs that settle into the call sign now and then, glyphs all the time, plain call signs, or nothing.
+
+The data comes from [adsb.lol](https://www.adsb.lol/) under the ODbL, so leave the credit on screen. It allows a limited number of requests a day. The bridge asks about 14 busy regions, one at a time, and only while a screen is watching, so it isn't every aircraft in the sky. Between updates each one is carried along its heading. The footer says how old the newest contact is, and says NO SIGNAL once everything's over an hour old.
+
+It's set dressing. Don't navigate by it.
+
+Test: `python tests/air.py`
+
+Author: TABARC-Code

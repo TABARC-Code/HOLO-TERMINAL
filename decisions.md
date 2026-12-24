@@ -60,3 +60,5 @@
 - v0.29: draw the textured globe with a tiny shader of our own, not three.js. One file stays one file, and the old path covers anything without a graphics chip.
 - v0.30: convert a map once to plain 2:1 when it loads or its reading changes, so the renderers don't each need to know about Mercator.
 - v0.31: stacking is opt-in and only moves parts on screen, never in the project. A landscape layout someone fiddled with for an hour shouldn't get rearranged behind their back.
+- v0.32: the bridge fetches aircraft, not the page. One polite client, however many screens, and the daily allowance survives.
+- v0.32: invented worlds keep real latitude and longitude. Matching coastlines doesn't matter; a planet that looks busy does.
